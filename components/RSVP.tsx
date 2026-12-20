@@ -2,26 +2,57 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Users, UserCheck, UserX } from "lucide-react";
+import { Check, Users, UserCheck, UserX, Loader2 } from "lucide-react";
+
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbz3TYrKJhE4tq8ldeGdcEq6Egkb83eOICPQt2rBOY9Qbe22Pl_gsbBmO3Qx7T_oqsl8QA/exec";
 
 export default function RSVP() {
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [guests, setGuests] = useState("1");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    setSubmitted(true);
+
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      const formData = new FormData();
+      formData.append("name", name.trim());
+      formData.append(
+        "attending",
+        attending === "yes" ? "တက်ရောက်ပါမည်" : "မတက်ရောက်နိုင်ပါ"
+      );
+      formData.append("guests", attending === "yes" ? guests : "0");
+      formData.append("timestamp", new Date().toLocaleString("en-GB"));
+
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors",
+      });
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error("RSVP Error:", err);
+      setError("ပေးပို့ရာတွင် အခက်အခဲဖြစ်နေပါသည်။ ခဏအကြာမှ ပြန်စမ်းပေးပါ။");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section id="rsvp" className="py-16 px-5 sm:px-8">
+    <section id="rsvp" className="px-5 py-16 sm:px-8">
       <div className="mx-auto max-w-lg">
         {/* Section Header */}
         <div className="mb-8 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-700">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#B8860B]">
             RSVP
           </p>
           <h2 className="mt-2 font-serif text-3xl italic text-stone-800 sm:text-4xl">
@@ -38,7 +69,7 @@ export default function RSVP() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="rounded-2xl border border-stone-200/80 bg-white/90 p-6 shadow-sm sm:p-8"
+          className="relative rounded-2xl border border-[#D4AF37]/40 bg-white/90 p-6 shadow-sm sm:p-8"
         >
           {submitted ? (
             <div className="py-6 text-center">
@@ -79,7 +110,7 @@ export default function RSVP() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="ဥပမာ - ဦးမောင်မောင် / မအေးအေး"
-                  className="w-full rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-amber-600 focus:bg-white"
+                  className="w-full rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-[#8B1E1E] focus:bg-white"
                 />
               </div>
 
@@ -94,7 +125,7 @@ export default function RSVP() {
                     onClick={() => setAttending("yes")}
                     className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-xs font-medium transition ${
                       attending === "yes"
-                        ? "border-amber-700 bg-amber-700 text-white shadow-xs"
+                        ? "border-[#8B1E1E] bg-[#8B1E1E] text-white shadow-xs"
                         : "border-stone-200 bg-[#FAF7F2] text-stone-700 hover:bg-white"
                     }`}
                   >
@@ -121,13 +152,13 @@ export default function RSVP() {
               {attending === "yes" && (
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-stone-700">
-                    <Users className="h-3.5 w-3.5 text-amber-700" />
+                    <Users className="h-3.5 w-3.5 text-[#B8860B]" />
                     <span>တက်ရောက်မည့် လူဦးရေ</span>
                   </label>
                   <select
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="w-full rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-amber-600 focus:bg-white"
+                    className="w-full rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-[#8B1E1E] focus:bg-white"
                   >
                     <option value="1">၁ ဦး (ကိုယ်တိုင်တစ်ဦးတည်း)</option>
                     <option value="2">၂ ဦး</option>
@@ -138,12 +169,24 @@ export default function RSVP() {
                 </div>
               )}
 
+              {error && (
+                <p className="text-center text-xs text-red-600">{error}</p>
+              )}
+
               {/* Submit Button */}
               <button
                 type="submit"
-                className="mt-2 w-full rounded-full bg-amber-700 py-3 text-xs font-semibold tracking-widest text-white shadow-sm transition hover:bg-amber-800 active:scale-[0.99]"
+                disabled={isSubmitting}
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#8B1E1E] py-3 text-xs font-semibold tracking-widest text-white shadow-sm transition hover:bg-[#6E1717] active:scale-[0.99] disabled:opacity-60"
               >
-                အတည်ပြု ပေးပို့မည်
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>ပေးပို့နေပါသည်...</span>
+                  </>
+                ) : (
+                  "အတည်ပြု ပေးပို့မည်"
+                )}
               </button>
             </form>
           )}
