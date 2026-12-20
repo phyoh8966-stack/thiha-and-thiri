@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://standard-package.vercel.app"),
-  title: "Standard Package",
-  description: "We invite you to celebrate our wedding with us!",
+  metadataBase: new URL("https://thiha-and-thiri.vercel.app"),
+  title: "Kyaw Thiha & Thiri Mon - Wedding Invitation",
+  description:
+    "With the blessings of our families, we invite you to celebrate our wedding on February 8, 2027.",
   openGraph: {
-    title: "Standard Package - Wedding Invitation",
-    description: "We invite you to celebrate our wedding with us!",
-    url: "https://standard-package.vercel.app",
-    siteName: "Standard Package",
+    title: "Kyaw Thiha & Thiri Mon - Wedding Invitation",
+    description:
+      "With the blessings of our families, we invite you to celebrate our wedding on February 8, 2027.",
+    url: "https://thiha-and-thiri.vercel.app",
+    siteName: "Kyaw Thiha & Thiri Mon",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Wedding Invitation",
+        alt: "Kyaw Thiha & Thiri Mon Wedding Invitation",
       },
     ],
     locale: "en_US",
@@ -23,13 +25,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Phyo & Eaint - Wedding Invitation",
-    description: "We invite you to celebrate our wedding with us!",
+    title: "Kyaw Thiha & Thiri Mon - Wedding Invitation",
+    description:
+      "With the blessings of our families, we invite you to celebrate our wedding on February 8, 2027.",
     images: ["/og-image.jpg"],
   },
 };
 
-// 👈 အောက်ပါ default export function ပျောက်နေ၍ Error တက်နေခြင်း ဖြစ်ပါသည်
 export default function RootLayout({
   children,
 }: {
