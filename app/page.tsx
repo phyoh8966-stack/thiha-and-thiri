@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Hero from "@/components/Hero";
 import Venue from "@/components/Venue";
-import DressCode from "@/components/DressCode";
 import WeddingGift from "@/components/WeddingGift";
 import Gallery from "@/components/Gallery";
 import MusicPlayer from "@/components/MusicPlayer";
@@ -91,7 +90,6 @@ export default function WeddingPage() {
             </motion.div>
 
             <motion.div custom={2} initial="hidden" animate="visible" variants={revealVariants}>
-              <DressCode />
             </motion.div>
 
             <motion.div custom={3} initial="hidden" animate="visible" variants={revealVariants}>

@@ -5,76 +5,55 @@ import { Gift } from "lucide-react";
 
 export default function WeddingGift() {
   return (
-    <section id="gift" className="bg-[#F1EAE3] px-5 py-20 sm:px-8">
+    <section id="gift" className="bg-[#FAF7F2] px-5 py-20 sm:px-8">
       <motion.div
-        initial={{ opacity: 0, y: 25 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.8 }}
         className="mx-auto max-w-4xl"
       >
         <div className="mb-10 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B08C4A]">
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#9E8A78]">
             Wedding Gift
           </p>
-          <h3 className="font-display mt-1 text-2xl font-normal text-stone-800 sm:text-3xl">
+          <h3 className="font-display mt-2 text-3xl font-light text-[#2E2722] sm:text-4xl">
             မင်္ဂလာလက်ဖွဲ့
           </h3>
-          <div className="mx-auto mt-3 h-[1px] w-12 bg-[#B08C4A]/60" />
+          <div className="mx-auto mt-4 flex items-center justify-center gap-3 text-[#C4A484]">
+            <span className="h-px w-10 bg-[#E5DACB]" />
+            <span className="text-[10px]">✧</span>
+            <span className="h-px w-10 bg-[#E5DACB]" />
+          </div>
         </div>
 
         <div className="flex justify-center">
-          {/* KPay Card (Decorative Sample QR) */}
-          <div className="flex w-full max-w-sm flex-col items-center justify-between rounded-2xl border border-[#E3D9CD] bg-[#FCFAF6] p-7 text-center shadow-md transition-all hover:shadow-lg">
+          <div className="flex w-full max-w-sm flex-col items-center justify-between rounded-2xl border border-[#E5DACB] bg-white p-8 text-center shadow-[0_12px_40px_rgba(140,122,107,0.08)]">
             <div className="w-full">
-              <div className="mb-2 flex items-center justify-center gap-2 text-[#005BAC]">
-                <Gift size={16} />
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
+              <div className="mb-2 flex items-center justify-center gap-2 text-[#8C7A6B]">
+                <Gift size={15} strokeWidth={1.7} />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">
                   KBZPay
                 </span>
               </div>
-              <h4 className="text-lg font-semibold text-stone-800">
+              <h4 className="text-lg font-semibold text-[#2E2722]">
                 မင်္ဂလာလက်ဖွဲ့
               </h4>
-              <p className="mt-1 text-xs text-stone-500">
-                GROOM &amp; BRIDE (KBZPay)
+              <p className="mt-1 text-xs tracking-wide text-[#7A6B5D]">
+                Kyaw Thiha &amp; Thiri Mon
               </p>
             </div>
 
-            <div className="my-6 flex min-h-[260px] w-full max-w-[240px] items-center justify-center rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-              <div className="relative flex h-44 w-44 select-none items-center justify-center">
-                <svg
-                  viewBox="0 0 120 120"
-                  className="h-full w-full text-[#005BAC]/85"
-                  fill="currentColor"
-                >
-                  <path d="M10 10h30v30H10V10zm6 6v18h18V16H16zm6 6h6v6h-6v-6z" />
-                  <path d="M80 10h30v30H80V10zm6 6v18h18V16H86zm6 6h6v6h-6v-6z" />
-                  <path d="M10 80h30v30H10V80zm6 6v18h18V86H16zm6 6h6v6h-6v-6z" />
-                  <rect x="48" y="12" width="12" height="6" />
-                  <rect x="66" y="18" width="6" height="12" />
-                  <rect x="48" y="24" width="6" height="12" />
-                  <rect x="60" y="36" width="12" height="6" />
-                  <rect x="12" y="48" width="6" height="12" />
-                  <rect x="24" y="48" width="12" height="6" />
-                  <rect x="18" y="66" width="12" height="6" />
-                  <rect x="84" y="48" width="12" height="6" />
-                  <rect x="96" y="60" width="12" height="6" />
-                  <rect x="84" y="66" width="6" height="12" />
-                  <rect x="48" y="84" width="12" height="6" />
-                  <rect x="66" y="84" width="6" height="12" />
-                  <rect x="54" y="96" width="12" height="6" />
-                  <rect x="84" y="84" width="6" height="12" />
-                  <rect x="96" y="84" width="12" height="6" />
-                  <rect x="90" y="102" width="18" height="6" />
-                </svg>
-                <span className="absolute rounded-md border border-[#005BAC]/30 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#005BAC] shadow-xs">
-                  SAMPLE QR
-                </span>
-              </div>
+            {/* တကယ့် QR ပုံ ထည့်ရန် နေရာ */}
+            <div className="my-6 flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl border border-[#E5DACB] bg-[#FAF7F2] p-3">
+              <img
+                src="/kpay-qr.jpg"
+                alt="Wedding Gift QR Code"
+                className="aspect-square w-full rounded-lg object-contain"
+              />
             </div>
 
-            <span className="rounded-full bg-blue-50 px-4 py-2 text-xs font-medium text-[#005BAC]">
+            <span className="rounded-full border border-[#E5DACB] bg-[#FAF7F2] px-5 py-2 text-xs font-medium text-[#5C5046]">
               မင်္ဂလာလက်ဖွဲ့ မေတ္တာလက်ဆောင် ပေးပို့ရန်
             </span>
           </div>
