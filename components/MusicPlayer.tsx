@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Music } from "lucide-react";
 
-const START_TIME_SECONDS = 38;
+const START_TIME_SECONDS = 14; // သီချင်းကို ၁၄ စက္ကန့်မှစပြီး play လုပ်မယ် (သီချင်း intro ကို skip လုပ်ဖို့)
 
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
