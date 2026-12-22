@@ -1,4 +1,4 @@
-# Phyo & Eaint — wedding invitation
+# kyaw Thiha & Thiri Mon — wedding invitation
 
 A mobile-first Next.js App Router invitation built with TypeScript, Tailwind CSS, Framer Motion, Lucide, and canvas-confetti.
 
