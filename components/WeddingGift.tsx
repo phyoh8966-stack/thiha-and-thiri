@@ -1,18 +1,49 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gift } from "lucide-react";
+import { Check, Copy, Landmark } from "lucide-react";
+
+const accounts = [
+  {
+    id: "groom",
+    role: "Groom",
+    name: "KYAW THIHA",
+    bank: "Hana Bank",
+    number: "600-910640-02607",
+  },
+  {
+    id: "bride",
+    role: "Bride",
+    name: "THIRI MON",
+    bank: "Hana Bank",
+    number: "923-910245-04707",
+  },
+];
 
 export default function WeddingGift() {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopy = async (id: string, number: string) => {
+    try {
+      await navigator.clipboard.writeText(number);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  };
+
   return (
-    <section id="gift" className="bg-[#FAF7F2] px-5 py-20 sm:px-8">
+    <section id="gift" className="bg-[#FAF7F2] px-5 py-20 sm:px-8 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.8 }}
-        className="mx-auto max-w-4xl"
+        className="mx-auto max-w-2xl"
       >
+        {/* Section Header */}
         <div className="mb-10 text-center">
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#9E8A78]">
             Wedding Gift
@@ -25,38 +56,65 @@ export default function WeddingGift() {
             <span className="text-[10px]">✧</span>
             <span className="h-px w-10 bg-[#E5DACB]" />
           </div>
+          <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-[#7A6B5D] sm:text-sm">
+            Your warm presence is our greatest gift. For those who wish to send a
+            blessing from afar, here are our bank details.
+          </p>
         </div>
 
-        <div className="flex justify-center">
-          <div className="flex w-full max-w-sm flex-col items-center justify-between rounded-2xl border border-[#E5DACB] bg-white p-8 text-center shadow-[0_12px_40px_rgba(140,122,107,0.08)]">
-            <div className="w-full">
-              <div className="mb-2 flex items-center justify-center gap-2 text-[#8C7A6B]">
-                <Gift size={15} strokeWidth={1.7} />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">
-                  KBZPay
-                </span>
+        {/* Account Cards */}
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          {accounts.map((acc) => {
+            const isCopied = copiedId === acc.id;
+            return (
+              <div
+                key={acc.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#E5DACB] bg-white p-6 shadow-[0_10px_30px_rgba(140,122,107,0.06)] transition hover:shadow-[0_12px_36px_rgba(140,122,107,0.12)] sm:p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9E8A78]">
+                      {acc.role}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F8F7] px-2.5 py-1 text-[10px] font-medium text-[#008485]">
+                      <Landmark size={11} />
+                      {acc.bank}
+                    </span>
+                  </div>
+
+                  <h4 className="mt-4 text-lg font-semibold tracking-wide text-[#2E2722]">
+                    {acc.name}
+                  </h4>
+
+                  <p className="mt-1 font-mono text-sm tracking-wider text-[#5C5046]">
+                    {acc.number}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleCopy(acc.id, acc.number)}
+                  className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-medium tracking-wide transition active:scale-[0.98] ${
+                    isCopied
+                      ? "border-[#008485]/30 bg-[#008485] text-white"
+                      : "border-[#E5DACB] bg-[#FAF7F2] text-[#5C5046] hover:border-[#8C7A6B] hover:bg-[#8C7A6B] hover:text-white"
+                  }`}
+                >
+                  {isCopied ? (
+                    <>
+                      <Check size={14} strokeWidth={2} />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} strokeWidth={1.8} />
+                      <span>Copy Account Number</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <h4 className="text-lg font-semibold text-[#2E2722]">
-                မင်္ဂလာလက်ဖွဲ့
-              </h4>
-              <p className="mt-1 text-xs tracking-wide text-[#7A6B5D]">
-                Kyaw Thiha &amp; Thiri Mon
-              </p>
-            </div>
-
-            {/* တကယ့် QR ပုံ ထည့်ရန် နေရာ */}
-            <div className="my-6 flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl border border-[#E5DACB] bg-[#FAF7F2] p-3">
-              <img
-                src="/kpay-qr.jpg"
-                alt="Wedding Gift QR Code"
-                className="aspect-square w-full rounded-lg object-contain"
-              />
-            </div>
-
-            <span className="rounded-full border border-[#E5DACB] bg-[#FAF7F2] px-5 py-2 text-xs font-medium text-[#5C5046]">
-              မင်္ဂလာလက်ဖွဲ့ မေတ္တာလက်ဆောင် ပေးပို့ရန်
-            </span>
-          </div>
+            );
+          })}
         </div>
       </motion.div>
     </section>
