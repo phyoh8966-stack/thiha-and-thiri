@@ -20,32 +20,36 @@ export default function Venue() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9E8A78]">
-            Find your way
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-[#9E8A78]">
+            လမ်းညွှန်နှင့် တည်နေရာ
           </p>
-          <h2 className="font-display mt-3 text-4xl font-light leading-tight text-[#2E2722] sm:text-5xl md:text-6xl">
-            Wedding
+          <h2 className="mt-3 text-3xl font-semibold leading-snug text-[#2E2722] sm:text-4xl md:text-5xl">
+            မင်္ဂလာခန်းမ
             <br />
-            Venue
+            တည်နေရာ
           </h2>
           <div className="mt-7 flex items-start gap-3 text-[#4A3F35]">
             <MapPin size={18} className="mt-1 shrink-0 text-[#8C7A6B]" />
             <div>
               <p className="font-medium text-[#2E2722]">{venueName}</p>
               <p className="mt-1 text-sm text-[#6E6054]">{venueAddress}</p>
+              <p className="mt-1.5 text-base font-semibold text-[#8C7A6B]">
+                Lucky Seven Myanmar Restaurant
+              </p>
             </div>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#6E6054]">
-            We look forward to welcoming you. Please allow a little extra time
-            for your journey and arrive 15 minutes before the ceremony.
+            မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးမည့် ဧည့်သည်တော်များအား
+            နွေးထွေးစွာ ကြိုဆိုအပ်ပါသည်။ အခမ်းအနား မစတင်မီ ၁၅ မိနစ်ခန့်
+            ကြိုတင်ရောက်ရှိပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။
           </p>
           <a
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#8C7A6B] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition hover:bg-[#736255]"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#8C7A6B] px-6 py-3 text-xs font-medium tracking-wide text-white shadow-sm transition hover:bg-[#736255]"
           >
-            Open in KakaoMap <ArrowUpRight size={14} />
+            KakaoMap တွင် ကြည့်ရန် <ArrowUpRight size={14} />
           </a>
         </motion.div>
 
@@ -57,7 +61,7 @@ export default function Venue() {
           className="h-[320px] overflow-hidden rounded-2xl border border-[#E5DACB] bg-white shadow-sm sm:h-[400px]"
         >
           <iframe
-            title="Map showing the wedding venue"
+            title="မင်္ဂလာခန်းမ တည်နေရာ မြေပုံ"
             src={embedUrl}
             width="100%"
             height="100%"

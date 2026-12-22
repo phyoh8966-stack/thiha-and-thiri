@@ -7,14 +7,14 @@ import { Check, Copy, Landmark } from "lucide-react";
 const accounts = [
   {
     id: "groom",
-    role: "Groom",
+    role: "သတို့သား",
     name: "KYAW THIHA",
     bank: "Hana Bank",
     number: "600-910640-02607",
   },
   {
     id: "bride",
-    role: "Bride",
+    role: "သတို့သမီး",
     name: "THIRI MON",
     bank: "Hana Bank",
     number: "923-910245-04707",
@@ -45,11 +45,11 @@ export default function WeddingGift() {
       >
         {/* Section Header */}
         <div className="mb-10 text-center">
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#9E8A78]">
-            Wedding Gift
-          </p>
-          <h3 className="font-display mt-2 text-3xl font-light text-[#2E2722] sm:text-4xl">
+          <p className="text-[11px] font-medium tracking-[0.2em] text-[#9E8A78]">
             မင်္ဂလာလက်ဖွဲ့
+          </p>
+          <h3 className="mt-2 text-3xl font-semibold text-[#2E2722] sm:text-4xl">
+            မင်္ဂလာလက်ဆောင် ပေးပို့ရန်
           </h3>
           <div className="mx-auto mt-4 flex items-center justify-center gap-3 text-[#C4A484]">
             <span className="h-px w-10 bg-[#E5DACB]" />
@@ -57,8 +57,9 @@ export default function WeddingGift() {
             <span className="h-px w-10 bg-[#E5DACB]" />
           </div>
           <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-[#7A6B5D] sm:text-sm">
-            Your warm presence is our greatest gift. For those who wish to send a
-            blessing from afar, here are our bank details.
+            ကြွရောက်ချီးမြှင့်ပေးခြင်းသည်ပင် ကျွန်ုပ်တို့အတွက် အကောင်းဆုံး
+            မင်္ဂလာလက်ဆောင် ဖြစ်ပါသည်။ အဝေးမှ မေတ္တာလက်ဆောင် ပေးပို့လိုသူများအတွက်
+            အောက်ပါဘဏ်အကောင့်များမှတစ်ဆင့် ပေးပို့နိုင်ပါသည်။
           </p>
         </div>
 
@@ -73,7 +74,7 @@ export default function WeddingGift() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9E8A78]">
+                    <span className="text-xs font-semibold tracking-wide text-[#9E8A78]">
                       {acc.role}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F8F7] px-2.5 py-1 text-[10px] font-medium text-[#008485]">
@@ -103,12 +104,12 @@ export default function WeddingGift() {
                   {isCopied ? (
                     <>
                       <Check size={14} strokeWidth={2} />
-                      <span>Copied!</span>
+                      <span>ကူးယူပြီးပါပြီ</span>
                     </>
                   ) : (
                     <>
                       <Copy size={14} strokeWidth={1.8} />
-                      <span>Copy Account Number</span>
+                      <span>အကောင့်နံပါတ် ကူးယူရန်</span>
                     </>
                   )}
                 </button>

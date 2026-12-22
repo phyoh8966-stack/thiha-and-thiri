@@ -24,12 +24,12 @@ export default function LoveNote() {
           <Heart className="h-4 w-4 fill-[#C4A484]/70 text-[#8C7A6B]" />
         </div>
 
-        <p className="relative mb-2 text-[10px] font-medium uppercase tracking-[0.28em] text-[#9E8A78]">
-          A Note of Gratitude
+        <p className="relative mb-2 text-[11px] font-medium tracking-[0.2em] text-[#9E8A78]">
+          ကျေးဇူးတင်စကား
         </p>
 
-        <h3 className="relative font-serif text-2xl font-light tracking-wide text-[#2E2722] sm:text-3xl">
-          With Love &amp; Appreciation
+        <h3 className="relative text-2xl font-semibold tracking-wide text-[#2E2722] sm:text-3xl">
+          မေတ္တာနှင့် ကျေးဇူးတင်လွှာ
         </h3>
 
         {/* Minimalist divider */}
@@ -39,18 +39,20 @@ export default function LoveNote() {
           <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#E5DACB]" />
         </div>
 
-        <p className="relative mx-auto max-w-md text-sm font-light leading-7 tracking-wide text-[#5C5046] sm:text-base sm:leading-8">
-          Thank you for walking beside us through every season. Having your love,
-          blessings, and warm presence with us as we begin this new chapter
-          together means the world to us.
+        <p className="relative mx-auto max-w-md text-sm font-normal leading-7 text-[#5C5046] sm:text-base sm:leading-8">
+          ကျွန်ုပ်တို့၏ ဘဝခရီးစဉ်တစ်လျှောက်တွင် အတူတကွ ပါဝင်အားပေးခဲ့ကြသော
+          ချစ်ခင်ရသူအားလုံးကို ကျေးဇူးအထူးတင်ရှိပါသည်။ ဤဘဝသစ်၏
+          အစပျိုးချိန်တွင် မိတ်ဆွေတို့၏ မေတ္တာ၊ ဆုတောင်းပေးမှုနှင့်
+          နွေးထွေးစွာ ကြွရောက်ချီးမြှင့်ပေးခြင်းသည် ကျွန်ုပ်တို့အတွက်
+          တန်ဖိုးမဖြတ်နိုင်သော အမှတ်တရ ဖြစ်ပါသည်။
         </p>
 
         <div className="relative mt-8">
-          <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#9E8A78] sm:text-xs">
-            With warmest love,
+          <p className="text-xs font-medium tracking-wide text-[#9E8A78]">
+            နွေးထွေးသော မေတ္တာဖြင့်
           </p>
-          <p className="mt-2 font-serif text-lg italic tracking-wide text-[#8C7A6B] sm:text-xl">
-            Kyaw Thiha &amp; Thiri Mon
+          <p className="mt-2 text-lg font-semibold tracking-wide text-[#8C7A6B] sm:text-xl">
+            ကျော်သီဟ &amp; သီရိမွန်
           </p>
         </div>
       </motion.div>
