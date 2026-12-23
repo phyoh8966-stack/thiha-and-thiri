@@ -8,7 +8,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 
 // Feb 8, 2027 10:00 AM KST (South Korea time)
 const weddingDate = "2027-02-08T10:00:00+09:00";
-const START_TIME_SECONDS = 14;
+const START_TIME_SECONDS = 0;
 
 interface HeroProps {
   onOpenInvitation?: () => void;
