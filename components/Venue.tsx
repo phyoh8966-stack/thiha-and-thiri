@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
-const venueName = "충남 천안시 동남구 대흥로 227";
+const venueName = "충남 천안시 동남구 대흥로 227, 2층";
 const venueAddress =
   "227, Daeheung-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do, South Korea (31144)";
 const directionsUrl = "https://kko.to/kWif6YEPO5";

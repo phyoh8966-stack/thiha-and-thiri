@@ -77,7 +77,7 @@ export default function InvitationCard() {
             <div className="flex items-center justify-center gap-1">
               <span className="text-lg">📍</span>
               <p className="font-bold text-sm sm:text-base text-neutral-900">
-                충남 천안시 동남구 대흥로 227
+                충남 천안시 동남구 대흥로 227, 2층
               </p>
             </div>
             <p className="text-xs text-neutral-600 mt-0.5">
